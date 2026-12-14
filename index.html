@@ -15,9 +15,11 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
-        h1 { margin-bottom: 2rem; color: #fe2c55; }
-        .buttons { display: flex; gap: 10px; margin-bottom: 2rem; }
+        h1 { margin-bottom: 1rem; color: #fe2c55; }
+        .stats { margin-bottom: 1rem; color: #888; }
+        .buttons { display: flex; gap: 10px; margin-bottom: 1rem; }
         button {
             padding: 10px 20px;
             border: none;
@@ -33,21 +35,36 @@
             background: #fe2c55;
             font-size: 1.5rem;
             padding: 20px 40px;
+            margin-bottom: 1rem;
         }
         .main-btn:hover { background: #e3274b; }
+        .copy-btn { background: #444; font-size: 0.9rem; }
+        .copy-btn:hover { background: #555; }
         #idea-display {
-            margin-top: 3rem;
-            font-size: 2rem;
+            margin-top: 2rem;
+            font-size: 1.8rem;
             text-align: center;
             max-width: 800px;
             padding: 20px;
-            min-height: 150px;
+            min-height: 120px;
+            transition: opacity 0.3s ease;
         }
+        .history {
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 600px;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+        .history h3 { color: #888; font-size: 1rem; margin-bottom: 0.5rem; }
+        .history ul { list-style: none; padding: 0; }
+        .history li { padding: 5px 0; border-bottom: 1px solid #222; font-size: 0.9rem; color: #aaa; }
     </style>
 </head>
 <body>
 
     <h1>TikTok Ideas Generator</h1>
+    <div class="stats" id="counter">Показано идей: 0</div>
 
     <div class="buttons">
         <button onclick="showIdea('спорт')">Спорт</button>
@@ -56,8 +73,14 @@
     </div>
 
     <button class="main-btn" onclick="showRandomIdea()">Случайная идея</button>
+    <button class="copy-btn" id="copy-btn" onclick="copyIdea()">Копировать идею</button>
 
     <div id="idea-display">Нажми кнопку, чтобы получить идею!</div>
+
+    <div class="history">
+        <h3>Последние идеи:</h3>
+        <ul id="history-list"></ul>
+    </div>
 
     <script>
         const ideas = {
@@ -84,10 +107,32 @@
             ]
         };
 
+        let count = 0;
+        let history = [];
+
+        function updateDisplay(idea) {
+            const display = document.getElementById('idea-display');
+            display.style.opacity = 0;
+
+            setTimeout(() => {
+                display.innerText = idea;
+                display.style.opacity = 1;
+            }, 300);
+
+            count++;
+            document.getElementById('counter').innerText = 'Показано идей: ' + count;
+
+            history.unshift(idea);
+            if (history.length > 5) history.pop();
+
+            const list = document.getElementById('history-list');
+            list.innerHTML = history.map(item => '<li>' + item + '</li>').join('');
+        }
+
         function showIdea(topic) {
             const list = ideas[topic];
             const idea = list[Math.floor(Math.random() * list.length)];
-            document.getElementById('idea-display').innerText = idea;
+            updateDisplay(idea);
         }
 
         function showRandomIdea() {
@@ -95,6 +140,16 @@
             const randomTopic = topics[Math.floor(Math.random() * topics.length)];
             showIdea(randomTopic);
         }
+
+        function copyIdea() {
+            const text = document.getElementById('idea-display').innerText;
+            if (text.includes('Нажми')) return;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const originalText = btn.innerText;
+                btn.innerText = 'Скопировано!';
+                setTimeout(() => btn.innerText = originalText, 2000);
+            });
+        }
     </script>
-</body>
-</html>
