@@ -1,0 +1,6 @@
+# Dependencies / logs
+node_modules/
+npm-debug.log*
+
+# User data
+my-ideas.json
