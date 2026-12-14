@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Ideas Generator</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 2rem; color: #fe2c55; }
+        .buttons { display: flex; gap: 10px; margin-bottom: 2rem; }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover { background: #444; }
+        .main-btn {
+            background: #fe2c55;
+            font-size: 1.5rem;
+            padding: 20px 40px;
+        }
+        .main-btn:hover { background: #e3274b; }
+        #idea-display {
+            margin-top: 3rem;
+            font-size: 2rem;
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            min-height: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TikTok Ideas Generator</h1>
+
+    <div class="buttons">
+        <button onclick="showIdea('спорт')">Спорт</button>
+        <button onclick="showIdea('животные')">Животные</button>
+        <button onclick="showIdea('мотивация')">Мотивация</button>
+    </div>
+
+    <button class="main-btn" onclick="showRandomIdea()">Случайная идея</button>
+
+    <div id="idea-display">Нажми кнопку, чтобы получить идею!</div>
+
+    <script>
+        const ideas = {
+            "спорт": [
+                "Сравнение формы за 30 дней домашних тренировок с залом (честный таймлапс)",
+                "ТОП-3 упражнения для осанки, которые можно делать прямо за рабочим столом",
+                "Реакция случайных людей на сложный элемент воркаута в парке",
+                "Что будет с вашим телом, если делать по 100 приседаний каждый день в течение недели",
+                "Разбор популярных мифов о похудении и сушке за 60 секунд"
+            ],
+            "животные": [
+                "Забавные моменты из жизни моего питомца под трендовую озвучку",
+                "Озвучка мыслей кота/собаки, когда хозяин уходит на работу",
+                "Топ-3 неожиданных факта о домашних животных, которые шокируют владельцев",
+                "Учим питомца новому крутому трюку за 5 минут в день",
+                "Реакция животных на зеркало впервые в жизни"
+            ],
+            "мотивация": [
+                "Как перестать откладывать жизнь на понедельник: правило 5 секунд",
+                "Мой путь от полного выгорания до первых результатов за месяц",
+                "3 привычки, которые полностью изменили моё утро и продуктивность",
+                "Что сказать себе в момент, когда хочется всё бросить и сдаться",
+                "Почему дисциплина всегда побеждает мимолетную мотивацию"
+            ]
+        };
+
+        function showIdea(topic) {
+            const list = ideas[topic];
+            const idea = list[Math.floor(Math.random() * list.length)];
+            document.getElementById('idea-display').innerText = idea;
+        }
+
+        function showRandomIdea() {
+            const topics = Object.keys(ideas);
+            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            showIdea(randomTopic);
+        }
+    </script>
+</body>
+</html>
